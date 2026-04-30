@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroPlan | AI Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Resume Project • Frontend + AI Logic</p>
+          <h1>NeuroPlan</h1>
+          <p class="hero-text">
+            A smart study planner that predicts subject priority, balances daily
+            workload, and creates focused revision schedules from student input.
+          </p>
+          <div class="hero-actions">
+            <button id="sampleButton" class="primary-button" type="button">Load demo data</button>
+            <button id="exportButton" class="secondary-button" type="button">Export plan</button>
+          </div>
+        </div>
+        <div class="hero-side">
+          <article class="glass-card">
+            <p class="card-label">What makes it strong</p>
+            <ul class="feature-list">
+              <li>Priority score based on urgency, confidence, difficulty, and syllabus gap</li>
+              <li>Auto-generated daily sessions with breaks and revision blocks</li>
+              <li>Interview-friendly metrics dashboard and insights</li>
+            </ul>
+          </article>
+          <article class="hero-highlight">
+            <span class="status-dot"></span>
+            <div>
+              <p class="card-label">Focus forecast</p>
+              <h3 id="heroFocus">Waiting for subjects</h3>
+            </div>
+          </article>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-tag">Input</p>
+              <h2>Subject intelligence</h2>
+            </div>
+            <span id="subjectCount" class="pill">0 subjects</span>
+          </div>
+
+          <form id="subjectForm" class="form-grid">
+            <label>
+              Subject name
+              <input id="subjectName" type="text" placeholder="Operating Systems" required />
+            </label>
+
+            <label>
+              Difficulty
+              <select id="subjectDifficulty">
+                <option value="1">1 - Easy</option>
+                <option value="2">2</option>
+                <option value="3" selected>3 - Medium</option>
+                <option value="4">4</option>
+                <option value="5">5 - Hard</option>
+              </select>
+            </label>
+
+            <label>
+              Confidence
+              <select id="subjectConfidence">
+                <option value="1">1 - Low</option>
+                <option value="2">2</option>
+                <option value="3" selected>3 - Average</option>
+                <option value="4">4</option>
+                <option value="5">5 - High</option>
+              </select>
+            </label>
+
+            <label>
+              Exam date
+              <input id="subjectExamDate" type="date" required />
+            </label>
+
+            <label>
+              Syllabus completed (%)
+              <input id="subjectProgress" type="number" min="0" max="100" step="5" value="35" required />
+            </label>
+
+            <label>
+              Priority goal
+              <select id="subjectGoal">
+                <option value="revision">Revision heavy</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="catchup">Catch up fast</option>
+                <option value="practice">More practice problems</option>
+              </select>
+            </label>
+
+            <button class="primary-button span-full" type="submit">Add subject</button>
+          </form>
+
+          <div class="section-block">
+            <div class="mini-header">
+              <h3>Tracked subjects</h3>
+              <button id="clearSubjectsButton" class="text-button" type="button">Reset</button>
+            </div>
+            <div id="subjectList" class="card-stack empty-state">
+              Add a few subjects to unlock planner insights.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-tag">Planner</p>
+              <h2>Schedule generator</h2>
+            </div>
+          </div>
+
+          <form id="plannerForm" class="form-grid">
+            <label>
+              Start date
+              <input id="startDate" type="date" required />
+            </label>
+
+            <label>
+              Plan length (days)
+              <input id="planDays" type="number" min="3" max="30" value="7" required />
+            </label>
+
+            <label>
+              Daily available hours
+              <input id="dailyHours" type="number" min="1" max="12" step="0.5" value="4" required />
+            </label>
+
+            <label>
+              Session length
+              <select id="sessionLength">
+                <option value="30">30 min</option>
+                <option value="45" selected>45 min</option>
+                <option value="60">60 min</option>
+                <option value="90">90 min</option>
+              </select>
+            </label>
+
+            <label>
+              Energy pattern
+              <select id="energyPattern">
+                <option value="balanced" selected>Balanced day</option>
+                <option value="morning">Best in mornings</option>
+                <option value="evening">Best in evenings</option>
+                <option value="shortburst">Prefer short bursts</option>
+              </select>
+            </label>
+
+            <label>
+              Break length
+              <select id="breakLength">
+                <option value="5">5 min</option>
+                <option value="10" selected>10 min</option>
+                <option value="15">15 min</option>
+              </select>
+            </label>
+
+            <button class="primary-button span-full" type="submit">Generate smart plan</button>
+          </form>
+
+          <div class="section-block">
+            <div class="mini-header">
+              <h3>Planner dashboard</h3>
+            </div>
+            <div class="metrics-grid">
+              <article class="metric-card">
+                <p class="card-label">Top priority</p>
+                <h3 id="topPriority">No subject yet</h3>
+                <p id="topPriorityReason" class="metric-copy">The planner will explain why a subject needs attention.</p>
+              </article>
+              <article class="metric-card">
+                <p class="card-label">Estimated hours</p>
+                <h3 id="totalHours">0.0 hrs</h3>
+                <p id="hoursReason" class="metric-copy">Hours are estimated from remaining syllabus and risk level.</p>
+              </article>
+              <article class="metric-card">
+                <p class="card-label">Readiness score</p>
+                <h3 id="readinessScore">0%</h3>
+                <p id="readinessReason" class="metric-copy">Higher confidence and progress improve readiness.</p>
+              </article>
+              <article class="metric-card">
+                <p class="card-label">Recommended mode</p>
+                <h3 id="studyMode">Waiting</h3>
+                <p id="modeReason" class="metric-copy">Best approach appears after subjects are added.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel wide-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-tag">Output</p>
+              <h2>Generated study roadmap</h2>
+            </div>
+            <button id="clearPlanButton" class="secondary-button" type="button">Clear plan</button>
+          </div>
+
+          <div id="summaryBanner" class="summary-banner empty-state">
+            Generate a plan to see your personalized strategy summary.
+          </div>
+
+          <div id="planOutput" class="plan-grid empty-state">
+            Your day-by-day study roadmap will appear here.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="subjectTemplate">
+      <article class="subject-card">
+        <div class="subject-main">
+          <div class="subject-topline">
+            <h4 class="subject-title"></h4>
+            <span class="priority-chip"></span>
+          </div>
+          <p class="subject-meta"></p>
+          <p class="subject-insight"></p>
+        </div>
+        <button class="delete-button" type="button">Remove</button>
+      </article>
+    </template>
+
+    <template id="dayPlanTemplate">
+      <article class="day-card">
+        <div class="day-card-header">
+          <div>
+            <p class="day-label"></p>
+            <h4 class="day-date"></h4>
+          </div>
+          <span class="pill day-hours"></span>
+        </div>
+        <div class="session-list"></div>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
